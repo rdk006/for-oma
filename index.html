@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>A gift for Oma</title>
-<meta name="claude:search" content="An animated Christmas gift page. The reader taps a wrapped present above a sunset Dubai skyline; it opens with hearts and a little plane, then the reader taps through a thank-you message one line at a time while a plane nears Dubai, ending on a boarding card certificate and a loving sign-off. Also a digital gift card, greeting card or trip reveal.">
+<meta name="claude:search" content="An animated Christmas gift page. The reader taps a wrapped present above a sunset Dubai skyline; it opens with hearts and a little plane, then the reader taps through a thank-you message one line at a time with soft music-box carol playing, while a plane nears Dubai, ending on a boarding card certificate and a loving sign-off. Also a digital gift card, greeting card or trip reveal.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700&family=Yeseva+One&display=swap">
@@ -25,10 +25,10 @@ main{position:relative;min-height:100%;display:grid;place-items:center;padding:2
 #plane{position:fixed;left:50%;top:52%;width:120px;margin:-40px 0 0 -60px;opacity:0;pointer-events:none}
 .opening #plane{animation:fly 2.3s .35s ease-in both}
 .heart{position:fixed;left:50%;top:55%;pointer-events:none;animation:burst var(--t) ease-out both}
-#letter{width:min(620px,100%);background:#fffafa;border-radius:20px;box-shadow:0 18px 0 -8px #7a1a4a55;overflow:hidden;animation:rise .9s cubic-bezier(.2,.8,.3,1) both}
+#letter{width:min(620px,100%);background:#fffafa;border-radius:20px;box-shadow:0 18px 0 -8px #7a1a4a55;overflow:hidden;overflow:clip;animation:rise .9s cubic-bezier(.2,.8,.3,1) both}
 #letter[hidden],#wrap[hidden]{display:none}
 #letter{cursor:pointer}
-#slides{display:grid;align-items:center;min-height:330px;padding:clamp(24px,6vw,44px) clamp(20px,6vw,44px)}
+#slides{overflow:hidden;overflow:clip;display:grid;align-items:center;min-height:330px;padding:clamp(24px,6vw,44px) clamp(20px,6vw,44px)}
 section{grid-area:1/1;visibility:hidden;opacity:0;transform:translateX(-50px);transition:opacity .35s,transform .35s,visibility 0s .35s}
 section.on{visibility:visible;opacity:1;transform:none;transition:opacity .8s .35s,transform .8s .35s cubic-bezier(.2,.8,.3,1),visibility 0s .35s}
 section.ahead{transform:translateX(50px)}
@@ -55,6 +55,8 @@ dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
 dt{font-size:14px;color:#ffe0ea}dd{margin:0;font-weight:700;line-height:1.25}
 #again{display:block;margin:18px auto 0;background:none;border:0;color:#fff;font:700 16px Nunito,system-ui,sans-serif;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 6px #4a1236}
 #after{width:min(620px,100%)}
+@media(max-width:600px){.route{flex-wrap:wrap;justify-content:space-between;gap:6px 14px}#track{order:3;flex:0 0 100%}}
+#snd{background:none;border:2px solid #ffffff80;border-radius:24px;color:#fff;font:700 15px Nunito,system-ui,sans-serif;min-height:46px;padding:0 16px;cursor:pointer}
 @keyframes bob{50%{transform:translateY(-10px) rotate(1.2deg)}}
 @keyframes fly{0%{opacity:0;transform:scale(.3)}15%{opacity:1}55%{transform:translate(-18vw,-24vh) scale(1) rotate(-8deg)}100%{opacity:1;transform:translate(75vw,-52vh) scale(1.3) rotate(-16deg)}}
 @keyframes burst{0%{opacity:0;transform:scale(.2)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
@@ -95,7 +97,7 @@ dt{font-size:14px;color:#ffe0ea}dd{margin:0;font-weight:700;line-height:1.25}
 <section><h2 class="love">With all our love,</h2><p class="sign">The Dubai family<br><strong>Harper, Tahj, Michelle and Rod</strong></p></section>
 </div>
 <div class="ticket"><div class="route"><span>Wherever you are</span><div id="track"><svg id="mini" viewBox="0 0 120 70" aria-hidden="true"><path fill="#ffd9e4" d="M58 30 38 4h11l28 26z"/><path fill="#fff" d="M8 30 2 8h10l14 18h66q22 2 24 12-2 10-24 10H30Q14 46 8 30z"/><path fill="#ffb8cc" d="M54 40h26L48 66H36z"/></svg></div><span>Dubai</span></div>
-<div id="foot"><div id="nav"><button id="back">Back</button><button class="pill" id="next">Next</button></div>
+<div id="foot"><div id="nav"><button id="back">Back</button><button id="snd">Music off</button><button class="pill" id="next">Next</button></div>
 </div></div>
 </article><button id="again">Wrap it up and open it again</button></div>
 <svg id="plane" viewBox="0 0 120 70" aria-hidden="true"><path fill="#ffd9e4" d="M58 30 38 4h11l28 26z"/><path fill="#fff" d="M8 30 2 8h10l14 18h66q22 2 24 12-2 10-24 10H30Q14 46 8 30z"/><path fill="#c81e5b" d="M2 8h10l14 18H7z"/><path fill="#ffb8cc" d="M54 40h26L48 66H36z"/><path fill="#4a1236" d="M98 30q8 1 11 6H98z"/><g fill="#c81e5b"><circle cx="46" cy="34" r="2.5"/><circle cx="57" cy="34" r="2.5"/><circle cx="68" cy="34" r="2.5"/><circle cx="79" cy="34" r="2.5"/></g></svg>
@@ -105,14 +107,26 @@ const $=i=>document.getElementById(i),m=$('m'),calm=matchMedia('(prefers-reduced
 const hearts=n=>{for(let i=0;i<n;i++){const h=document.createElement('div'),a=Math.random()*6.3,d=120+Math.random()*320,s=16+Math.random()*26;h.className='heart';
 h.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-140}px;--r:${Math.random()*80-40}deg;--t:${1.6+Math.random()*1.4}s;animation-delay:${.2+Math.random()*.5}s`;
 h.innerHTML=`<svg width="${s}" height="${s}" viewBox="0 0 24 22"><path fill="${cols[i%4]}" d="M12 22C-8 8 4-5 12 4c8-9 20 4 0 18z"/></svg>`;document.body.append(h);setTimeout(()=>h.remove(),3800)}};
+/* Jingle Bells (1857), played as a music box */
+const beat=.46,tune=(()=>{const a='E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 ',f={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99};let t=0;
+return (a+'E1 D1 D1 E1 D2 G2 '+a+'G1 G1 F1 D1 C4').split(' ').map(x=>{const n=[t,f[x[0]]];t+=+x.slice(1);return n})})(),
+bars=[...'CCCCFCGGCCCCFCGC'],chord={C:[130.81,329.63,392],F:[174.61,349.23,440],G:[98,293.66,392]};
+const ping=(c,o,t,f,v,d)=>[[1,1],[2,.28],[4.02,.1]].forEach(([m,g])=>{const s=c.createOscillator(),a=c.createGain();s.frequency.value=f*m;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v*g,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+d/Math.sqrt(m));s.connect(a).connect(o);s.start(t);s.stop(t+d)});
+const verse=(c,o,t)=>{tune.forEach(([b,f])=>ping(c,o,t+b*beat,f,.3,1.5));bars.forEach((k,i)=>{const [r,x,y]=chord[k],b=t+i*4*beat;ping(c,o,b,r,.22,1.8);[1,2,3].forEach(n=>{ping(c,o,b+n*beat,n===2?y:x,.07,.8)});[0,1,2,3].forEach(n=>ping(c,o,b+n*beat,5200,.018,.12))})};
+let ac,out,due=0,quiet=false;
+const feed=()=>{if(ac&&ac.state==='running'&&ac.currentTime>due-2){due=Math.max(due,ac.currentTime+.15);verse(ac,out,due);due+=64*beat}};
+const play=()=>{if(quiet)return;try{if(!ac){if(navigator.audioSession)navigator.audioSession.type='playback';ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.5;out.connect(ac.destination);setInterval(feed,500)}ac.resume().then(feed)}catch(e){}};
+const hush=()=>{if(ac)ac.suspend()};
+document.addEventListener('visibilitychange',()=>document.hidden?hush():ac&&!$('after').hidden&&play());
+$('snd').onclick=e=>{e.stopPropagation();quiet=!quiet;$('snd').textContent=quiet?'Music on':'Music off';quiet?hush():play()};
 const step=n=>{at=Math.max(0,Math.min(S.length-1,n));const end=at===S.length-1;S.forEach((e,i)=>{e.classList.toggle('on',i===at);e.classList.toggle('ahead',i>at)});
 $('mini').style.left=`calc((100% - 46px)*${at/(S.length-1)})`;$('next').classList.toggle('off',end);$('again').classList.toggle('off',!end);$('back').classList.toggle('off',!at);$('letter').style.cursor=end?'default':'pointer';if(at>=S.length-2&&!calm)hearts(26)};
 const show=()=>{m.classList.remove('opening');$('wrap').hidden=true;$('after').hidden=false;step(0);$('next').focus({preventScroll:true});scrollTo(0,0);busy=false};
-const go=()=>{if(busy)return;busy=true;if(calm)return show();m.classList.add('opening');
+const go=()=>{if(busy)return;busy=true;play();if(calm)return show();m.classList.add('opening');
 hearts(34);
 setTimeout(show,2500)};
 $('box').onclick=$('open').onclick=go;
 $('letter').onclick=e=>{if(e.target.id==='back')step(at-1);else if(at<S.length-1)step(at+1)};
 addEventListener('keydown',e=>{if($('after').hidden)return;if(e.key==='ArrowRight'&&at<S.length-1)step(at+1);if(e.key==='ArrowLeft'&&at)step(at-1)});
-$('again').onclick=()=>{$('after').hidden=true;$('wrap').hidden=false;$('open').focus()};
+$('again').onclick=()=>{hush();$('after').hidden=true;$('wrap').hidden=false;$('open').focus()};
 }</script></body></html>
