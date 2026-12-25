@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>A gift for Oma</title>
+<meta name="claude:search" content="An animated Christmas gift page. The reader taps a wrapped present above a sunset Dubai skyline; it opens with hearts and a little plane, then shows a thank-you letter and a travel ticket. Also a digital gift card, greeting card or trip reveal.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:light;--ink:#4a1236;--rose:#c81e5b;--gold:#ffd27a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#f7836f;color:var(--ink);font:500 18px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+#sky{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;min-height:100%;display:grid;place-items:center;padding:24px 16px}
+#wrap{display:grid;justify-items:center;gap:14px;text-align:center}
+#wrap h1{font-size:clamp(36px,8vw,52px);color:#fff;text-shadow:0 2px 14px #7a1a4a88}
+#box{background:none;border:0;padding:0;cursor:pointer;width:min(300px,72vw,46vh);-webkit-tap-highlight-color:transparent;border-radius:24px}
+#box svg{display:block;width:100%;overflow:visible;animation:bob 2.6s ease-in-out infinite}
+.pill{font:700 18px Nunito,system-ui,sans-serif;min-height:52px;padding:12px 28px;border:0;border-radius:30px;background:#fff;color:var(--rose);cursor:pointer}
+:focus-visible{outline:4px solid #fff;outline-offset:5px}
+#lid{transition:transform .9s cubic-bezier(.2,.8,.3,1),opacity .5s .5s;transform-origin:150px 90px}
+.opening #lid{transform:translate(70px,-230px) rotate(38deg);opacity:0}
+.opening #box svg{animation:none}
+.opening h1,.opening .pill{opacity:0;transition:opacity .3s}
+#plane{position:fixed;left:50%;top:52%;width:120px;margin:-40px 0 0 -60px;opacity:0;pointer-events:none}
+.opening #plane{animation:fly 2.3s .35s ease-in both}
+.heart{position:fixed;left:50%;top:55%;pointer-events:none;animation:burst var(--t) ease-out both}
+#letter{width:min(620px,100%);background:#fffafa;border-radius:20px;box-shadow:0 18px 0 -8px #7a1a4a55;overflow:hidden;animation:rise .9s cubic-bezier(.2,.8,.3,1) both}
+#letter[hidden],#wrap[hidden]{display:none}
+.text{padding:clamp(24px,6vw,44px) clamp(20px,6vw,44px) 22px}
+.text h2{font-size:clamp(32px,7vw,42px);margin-bottom:16px}
+.text p{margin:0 0 14px}
+.text .big{font:400 clamp(23px,5vw,28px)/1.25 "Yeseva One",Georgia,serif;color:var(--rose);margin:20px 0}
+.ticket{background:var(--rose);color:#fff;padding:22px clamp(20px,6vw,44px) 24px;border-top:3px dashed #fffafa}
+.route{display:flex;align-items:center;gap:14px;font:400 clamp(21px,5vw,28px)/1.1 "Yeseva One",Georgia,serif}
+.route svg{flex:1 1 60px;max-width:170px;height:34px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0}
+dt{font-size:14px;color:#ffe0ea}dd{margin:0;font-weight:700;line-height:1.25}
+#again{display:block;margin:18px auto 0;background:none;border:0;color:#fff;font:700 16px Nunito,system-ui,sans-serif;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 6px #4a1236}
+#after{width:min(620px,100%)}
+@keyframes bob{50%{transform:translateY(-10px) rotate(1.2deg)}}
+@keyframes fly{0%{opacity:0;transform:scale(.3)}15%{opacity:1}55%{transform:translate(-18vw,-24vh) scale(1) rotate(-8deg)}100%{opacity:1;transform:translate(75vw,-52vh) scale(1.3) rotate(-16deg)}}
+@keyframes burst{0%{opacity:0;transform:scale(.2)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg id="sky" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#c23a78"/><stop offset=".55" stop-color="#f7836f"/><stop offset="1" stop-color="#ffc98a"/></linearGradient></defs>
+<path fill="url(#g)" d="M0 0h1200v800H0z"/><circle cx="600" cy="560" r="170" fill="#ffe0a3"/>
+<g fill="#ffb3a0" opacity=".7"><path d="M90 210q10-40 55-32 25-38 66-8 48-8 50 40z"/><path d="M880 150q10-36 50-28 30-36 66-4 46-6 48 32z"/></g>
+<g fill="#d9577a"><path d="M0 800V600h60v-40h50v70h50V540h45v80h60v-50h55v60h70v-45h50v55h60v-70h40v80h60v-50h60v-60h45v70h60v-90h50v80h60v-50h55v70h65v-60h50v-30h55v80h50v160z"/></g>
+<g fill="#8f2a63"><path d="M795 800V520h9V420h8V330h7V240h5V150l3-50 3 50v90h5v90h7v90h8v100h9v280z"/>
+<path d="M300 690V440q88 70 88 250zM292 400h7v290h-7z"/>
+<path d="M130 800V560l32-34v274zM170 800V590l32-34v244zM440 800V600h46v200zM700 800V590l28-26 28 26v210zM900 800V570h44v230zM965 800V530q26-34 52 0v270zM1060 800V600h60v200z"/></g>
+<path fill="#6b1c50" d="M0 700q180-50 380-8t420-6 400 0v114H0z"/><path fill="#4a1236" d="M0 752q260-54 560-10t640-14v72H0z"/>
+<g fill="none" stroke="#4a1236" stroke-width="9" stroke-linecap="round"><path d="M70 760q12-70 2-128M1130 750q-14-60-2-112"/><path d="M72 632q-34-26-56 8M72 632q-20-40-50-30M72 632q34-26 56 8M72 632q20-40 50-30M1128 638q-34-26-56 8M1128 638q-20-40-50-30M1128 638q34-26 56 8M1128 638q20-40 50-30"/></g>
+</svg>
+<main id="m">
+<div id="wrap"><h1>For our Oma, with love</h1>
+<button id="box" aria-label="Open your gift"><svg viewBox="0 0 300 290" aria-hidden="true">
+<ellipse cx="150" cy="282" rx="130" ry="9" fill="#4a123666"/>
+<path fill="#d9265f" d="M35 120h230v150q0 10-10 10H45q-10 0-10-10z"/><path fill="#ab1650" d="M195 120h70v150q0 10-10 10h-60z"/><path fill="#ffd27a" d="M130 120h40v160h-40z"/>
+<g id="lid"><rect x="22" y="82" width="256" height="48" rx="9" fill="#ec3b72"/><path fill="#c81e5b" d="M195 82h74q9 0 9 9v30q0 9-9 9h-74z"/><path fill="#ffe0a3" d="M130 82h40v48h-40z"/>
+<path fill="#ffd27a" d="M150 80Q60 78 62 36 72 0 112 22 140 42 150 80zM150 80q90-2 88-44-10-36-50-14-28 20-38 58z"/><path fill="#e8a94a" d="M142 72Q86 66 86 44q10-18 30-2 18 12 26 30zM158 72q56-6 56-28-10-18-30-2-18 12-26 30z"/><rect x="134" y="62" width="32" height="26" rx="9" fill="#ffe0a3"/></g>
+</svg></button>
+<button class="pill" id="open">Open your gift</button></div>
+<div id="after" hidden><article id="letter" tabindex="-1">
+<div class="text"><h2>Dear Donna, dear Oma,</h2>
+<p>We really appreciate everything you do for all your family around the world. You give so much of your time, your energy and your heart to everybody else.</p>
+<p>So this Christmas, we want to celebrate you.</p>
+<p class="big">Our gift to you is an all-expenses-paid return trip to Dubai, to stay with us, on the date of your choosing.</p>
+<p>With all our love,<br>The Dubai family<br><strong>Harper, Taj, Michelle and Rod</strong></p></div>
+<div class="ticket"><div class="route"><span>Wherever you are</span><svg viewBox="0 0 170 34" aria-hidden="true"><path d="M4 28Q85-14 166 28" fill="none" stroke="#ffd27a" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><path transform="translate(85 8)" fill="#fff" d="M0 9C-14-1-9-9 0-3 9-9 14-1 0 9z"/></svg><span>Dubai</span></div>
+<dl><div><dt>Passenger</dt><dd>Oma</dd></div><div><dt>Date</dt><dd>You choose</dd></div><div><dt>Return flight</dt><dd>Included</dd></div></dl></div>
+</article><button id="again">Wrap it up and open it again</button></div>
+<svg id="plane" viewBox="0 0 120 70" aria-hidden="true"><path fill="#ffd9e4" d="M58 30 38 4h11l28 26z"/><path fill="#fff" d="M8 30 2 8h10l14 18h66q22 2 24 12-2 10-24 10H30Q14 46 8 30z"/><path fill="#c81e5b" d="M2 8h10l14 18H7z"/><path fill="#ffb8cc" d="M54 40h26L48 66H36z"/><path fill="#4a1236" d="M98 30q8 1 11 6H98z"/><g fill="#c81e5b"><circle cx="46" cy="34" r="2.5"/><circle cx="57" cy="34" r="2.5"/><circle cx="68" cy="34" r="2.5"/><circle cx="79" cy="34" r="2.5"/></g></svg>
+</main>
+<script>{
+const $=i=>document.getElementById(i),m=$('m'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cols=['#fff','#ffd27a','#c81e5b','#ffb8cc'];let busy=false;
+const show=()=>{m.classList.remove('opening');$('wrap').hidden=true;$('after').hidden=false;$('letter').focus({preventScroll:true});scrollTo(0,0);busy=false};
+const go=()=>{if(busy)return;busy=true;if(calm)return show();m.classList.add('opening');
+for(let i=0;i<34;i++){const h=document.createElement('div'),a=Math.random()*6.3,d=120+Math.random()*320,s=16+Math.random()*26;h.className='heart';
+h.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-140}px;--r:${Math.random()*80-40}deg;--t:${1.6+Math.random()*1.4}s;animation-delay:${.2+Math.random()*.5}s`;
+h.innerHTML=`<svg width="${s}" height="${s}" viewBox="0 0 24 22"><path fill="${cols[i%4]}" d="M12 22C-8 8 4-5 12 4c8-9 20 4 0 18z"/></svg>`;document.body.append(h);setTimeout(()=>h.remove(),3800)}
+setTimeout(show,2500)};
+$('box').onclick=$('open').onclick=go;
+$('again').onclick=()=>{$('after').hidden=true;$('wrap').hidden=false;$('open').focus()};
+}</script></body></html>
